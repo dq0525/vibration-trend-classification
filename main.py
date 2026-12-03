@@ -14,7 +14,11 @@ for i in range(D,min(n,D+30)):
 P=V[D:]
 if len(P)<7 or T[-1]-T[D]<14:w('insufficient_data',None);raise SystemExit
 k=max(V[D:]);E=m(P[len(P)//2:]);G=m(P);o=T[D]
-if k>2*b and E<1.6*b:w('spike_recovery',o)
-elif E>G*1.2:w('sustained_rise',o)
-elif E>b*1.08:w('step_stable',o)
+Q=[T[D+j] for j,y in enumerate(P) if y>b*1.35]
+S=Q[-1]-Q[0] if len(Q)>1 else 0
+if k>2*b and E<1.6*b and S>=5:w('spike_recovery',o)
+elif E>G*1.1:w('sustained_rise',o)
+elif E>b*1.08:
+ while D>0 and V[D-1]>b*1.15:D-=1
+ w('step_stable',T[D])
 else:w('no_change',None)
